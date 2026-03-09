@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Electrolize&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --neon-blue: #00d4ff;
+  --neon-blue-bright: #5ce1ff;
+  --neon-blue-dim: #0099bb;
+  --bg: #0a0a0a;
+  --glass: rgba(10, 10, 10, 0.55);
+  --glass-dark: rgba(0, 0, 0, 0.65);
+  --glass-border: rgba(0, 212, 255, 0.25);
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: "Electrolize", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--neon-blue-bright);
+}
+
+body {
+  position: relative;
+}
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background: var(--bg) center/cover no-repeat;
+  background-image: url("/background.jpg");
+  z-index: 0;
+  animation: bgPulse 12s ease-in-out infinite;
+}
+
+.bg-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 50%,
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes bgPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 212, 255, 0.03) 0%,
+    transparent 20%,
+    transparent 80%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: overlayShift 20s ease-in-out infinite;
+}
+
+@keyframes overlayShift {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 4px 28px rgba(0, 212, 255, 0.08);
+}
+
+a {
+  color: var(--neon-blue-bright);
+  text-decoration: none;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+a:hover {
+  color: #fff;
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon-blue-dim) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--neon-blue-dim);
+  border-radius: 2px;
+}
+
+@keyframes randomDieSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.random-die-spin {
+  animation: randomDieSpin 1s linear infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
