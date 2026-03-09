@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "tjabate@gmail.com";
 
-function isAdminUser(user: { isAdmin: boolean; email: string }): boolean {
+function isAdminUser(user: { isAdmin: boolean | null; email: string }): boolean {
   if (!user.isAdmin) return false;
   if (!ADMIN_EMAIL.trim()) return true;
   return user.email.toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
